@@ -1,0 +1,26 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "gabarito",
+  "garamond",
+  "albert"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-11-29T21:52:03.701Z",
+   "seed": "7c48b667"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-11-29T21:52:03.701Z",
+   "seed": "7c48b667"
+  },
+  {
+   "id": "picture-develops",
+   "at": "2026-11-29T22:27:35.594Z",
+   "seed": "421acfcc"
+  }
+ ]
+}

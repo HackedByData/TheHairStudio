@@ -1,5 +1,5 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/ui_kits/website/", "permanent": false }
+    { "source": "/", "destination": "/site/", "permanent": false }
   ]
 }

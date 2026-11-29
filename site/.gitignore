@@ -1,0 +1,7 @@
+# build-time output of the taste skill's checks: Chrome profiles, screenshots and check reports
+.taste-skill/chrome-*/
+.taste-skill/consistency/
+.taste-skill/gate/
+.taste-skill/*.txt
+shots/
+.taste-skill/stops/

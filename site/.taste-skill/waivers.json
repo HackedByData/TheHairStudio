@@ -1,0 +1,7 @@
+[
+  { "check": "street-number", "target": "address.visit__address > a", "reason": "a real salon: the owner's own published street address (16923 Sierra Lakes Pkwy, Unit 107) is in the brief, and the unit number is how customers find the door in a strip centre; house rule 9 exists for invented businesses" },
+  { "check": "street-number", "target": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address", "reason": "the same real, published street address, as printed text in the visit block" },
+  { "check": "phone-number", "target": "a.link", "reason": "a real salon: its published phone (909) 365-4443 is in the brief and customers call to book and ask about prices" },
+  { "check": "contrast", "target": "p:nth-of-type(2) > a.link", "reason": "sweep artifact at 390: on a mid-scroll stop between two sections the fixed phone booking bar's button passes over the Instagram link, as a fixed bar passes over any text; at every screen tile the link sits clear on the page ground (shots/tiles/mobile-sec-04-a.jpg)" },
+  { "check": "map-link", "target": "Get directions", "reason": "false positive: the search holds the street Sierra Lakes Parkway; the checker's street list lacks Parkway/Pkwy" }
+]
