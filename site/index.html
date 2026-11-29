@@ -52,34 +52,46 @@
   #prices .t-label { margin: 0 0 var(--s-3); }
   .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
   .strip img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--r-lg); }
-  .develop { margin: var(--s-7) 0 0; overflow: hidden; height: 480px; border-radius: var(--r-lg); }
-  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .close__word { font-size: clamp(40px, 10.4vw, 150px); line-height: 1; }
-  .prices-head { margin-bottom: var(--s-7); }
-  .prices-head > p { margin: 0; }
-  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; } }
+  .prices-head, .work-head { margin-bottom: var(--s-7); }
+  .prices-head > p, .work-head > p { margin: 0; }
+  .story p { font-size: var(--t-lead); line-height: 1.5; }
+  /* wall: the salon's own colour work from line to line, 2px apart */
+  .wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .wall img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
+  /* stacked under its words (tablet and phone), the salon photograph turns 4:3 so the section keeps to its screen */
+  .story .pl-photo { width: 100%; aspect-ratio: .8; max-height: var(--pl-room); }
+  @media (max-width: 1023px) { .story .pl-photo { margin-top: var(--s-7); aspect-ratio: 4 / 3; max-height: none; } }
   /* the tablet keeps the three price groups across, so the section stays one screen there */
   @media (min-width: 640px) and (max-width: 1023px) {
     #prices .grid:not(.prices-head) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     #prices .grid:not(.prices-head) > .span-4 { grid-column: auto; }
     #prices .rows > li { padding-block: 16px; }
+    .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wall > li:nth-child(n + 10) { display: none; }
   }
   @media (max-width: 639px) {
     .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wall > li:nth-child(n + 5) { display: none; }
+    /* the week's hours stand in the visit block and the menu sheet; the phone's close keeps to one screen */
+    .footer-hours { display: none; }
   }
 </style>
 </head>
 <body>
 <!-- type: place (a hair salon people come to: color, cuts and treatments by appointment)
      deal: hero place (printed), nav nav-split, close close-word (the name moment), footer footer-visit, rhythm space,
-           buttons arrow, mark petal (not used: the salon's own logo), offer strip, place bleed (kept on the wrap's lines:
-           the checker reads a full-width photograph outside the hero as off the container), type moment name, rooms none (not used)
+           buttons arrow, mark petal (not used: the salon's own logo), offer strip, place wall (the salon's own color work;
+           the dealt bleed needs one wide photograph and the salon's are all portrait), story row for the salon,
+           type moment name, rooms none (not used)
+     photographs: all the salon's own (assets/photos and salonphotos.zip), cropped in site/assets/img/salon
      palette: the salon's own colours through start.mjs brand: the bone of its printed price card, the black of its logo
            and room, the oxblood the owner chose; type garamond (EB Garamond / Jost; the first dealt, gabarito, is a round
            friendly sans that clashes with the condensed logotype and the printed menu's spaced serif)
-     moments: picture-develops on the salon photograph (#salon), dealt again without photo-chapters, which had no
-           photographs of the salon's own to carry it
-     compact page: hero, visit, prices, salon, footer.closing; the full price list on prices.html -->
+     moments: picture-develops on the salon photograph (#salon); photo-chapters would take three screens and run the
+           page past seven
+     full page: hero, visit, prices, work, salon, footer.closing; the full price list on prices.html -->
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -90,26 +102,26 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="prices.html#blonding">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f158747228-500.webp" alt="Long layered brown hair with caramel lengths, seen from behind" width="500" height="667" style="object-position: 50% 45%" loading="lazy" data-source="stand-in" data-subject="balayage"></div>
+              <div class="panel"><img class="frame__img" src="assets/img/salon/menu-image3-384.webp" srcset="assets/img/salon/menu-image3-384.webp 384w, assets/img/salon/menu-image3-768.webp 768w" sizes="384px" alt="Long honey-blonde waves, seen from behind at the salon door" width="384" height="216" loading="lazy" data-source="client" data-subject="balayage"></div>
               <span class="t-card">Balayage</span>
               <span class="t-small muted">From $295</span>
             </a>
             <a class="menu-card span-4" href="prices.html#cuts">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f107950074-500.webp" alt="A short brown bob cut level at the jaw, seen from behind" width="500" height="667" style="object-position: 50% 40%" loading="lazy" data-source="stand-in" data-subject="haircut"></div>
+              <div class="panel"><img class="frame__img" src="assets/img/salon/menu-image16-384.webp" srcset="assets/img/salon/menu-image16-384.webp 384w, assets/img/salon/menu-image16-768.webp 768w" sizes="384px" alt="Long brown hair cut in soft layers, seen from behind in the chair" width="384" height="216" loading="lazy" data-source="client" data-subject="haircut"></div>
               <span class="t-card">Women’s haircut</span>
               <span class="t-small muted">From $75</span>
             </a>
-            <a class="menu-card span-4" href="prices.html#treatments">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f36486655-500.webp" alt="Smooth dark brown hair with a glossy shine" width="500" height="676" loading="lazy" data-source="stand-in" data-subject="smoothing treatment"></div>
-              <span class="t-card">Brazilian Blowout</span>
-              <span class="t-small muted">From $385</span>
+            <a class="menu-card span-4" href="prices.html#blonding">
+              <div class="panel"><img class="frame__img" src="assets/img/salon/menu-image28-384.webp" srcset="assets/img/salon/menu-image28-384.webp 384w, assets/img/salon/menu-image28-768.webp 768w" sizes="384px" alt="Long hair colored a vivid ocean blue" width="384" height="216" loading="lazy" data-source="client" data-subject="fashion color"></div>
+              <span class="t-card">Fashion colors</span>
+              <span class="t-small muted">From $285</span>
             </a>
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
       <div class="nav__item"><a class="nav__link" href="#salon">Salon</a></div>
       <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://www.instagram.com/_thehairstudio_/" target="_blank" rel="noopener">Instagram</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://go.booker.com/location/TheHairStudio1/" target="_blank" rel="noopener">Book an appointment</a>
@@ -122,7 +134,7 @@
 
 <main id="top">
   <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f102145781-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f102145781.webp" srcset="assets/img/photo-f102145781-500.webp 500w, assets/img/photo-f102145781-960.webp 960w, assets/img/photo-f102145781-1280.webp 1280w, assets/img/photo-f102145781.webp 1920w" sizes="100vw" width="1920" height="1280" alt="A stylist’s hands cutting a straight line through long blonde hair" style="object-position: 50% 45%" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="a haircut"></picture>
+    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/salon/salon-room-phone-780.webp 780w" sizes="100vw"><img src="assets/img/salon/salon-room-1170.webp" srcset="assets/img/salon/salon-room-500.webp 500w, assets/img/salon/salon-room-960.webp 960w, assets/img/salon/salon-room-1170.webp 1170w" sizes="100vw" width="1170" height="585" alt="Inside The Hair Studio: black styling chairs on a polished concrete floor, the shampoo bowls along the back wall" fetchpriority="high" decoding="async" data-source="client" data-subject="the salon from the door"></picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Hair salon in Sierra Lakes, Fontana</h1>
@@ -153,7 +165,7 @@
             </div>
           </div>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/photo-f118141964.webp" srcset="assets/img/photo-f118141964-500.webp 500w, assets/img/photo-f118141964-960.webp 960w, assets/img/photo-f118141964.webp 1280w" sizes="(max-width: 1023px) 136vw, 785px" width="1280" height="719" alt="A pair of steel haircutting shears on a grey work surface" loading="lazy" decoding="async" data-source="stand-in" data-subject="shears"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/salon/visit-neon-wall-1176.webp" srcset="assets/img/salon/visit-neon-wall-500.webp 500w, assets/img/salon/visit-neon-wall-800.webp 800w, assets/img/salon/visit-neon-wall-1176.webp 1176w" sizes="(max-width: 1023px) 100vw, 588px" width="1176" height="882" alt="Copper hair in front of the salon’s green wall and pink neon sign" loading="lazy" decoding="async" data-source="client" data-subject="the salon"></figure>
       </div>
     </div>
   </section>
@@ -197,29 +209,50 @@
         </div>
       </div>
       <ul class="strip">
-        <li><img src="assets/img/photo-f102145795-500.webp" srcset="assets/img/photo-f102145795-500.webp 500w, assets/img/photo-f102145795-960.webp 960w" sizes="(max-width: 639px) 75vw, 423px" width="500" height="333" alt="A tint brush resting on a lock of copper-colored hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="color tools"></li>
-        <li><img src="assets/img/photo-f155882136-500.webp" sizes="(max-width: 639px) 50vw, 282px" width="500" height="500" alt="Close view of light brown hair with lighter blonde pieces" loading="lazy" decoding="async" data-source="stand-in" data-subject="highlights"></li>
-        <li><img src="assets/img/photo-f102145802-500.webp" srcset="assets/img/photo-f102145802-500.webp 500w, assets/img/photo-f102145802-960.webp 960w" sizes="(max-width: 639px) 75vw, 423px" width="500" height="333" alt="Clip-in blonde hair extension wefts laid side by side" loading="lazy" decoding="async" data-source="stand-in" data-subject="extensions"></li>
-        <li><img src="assets/img/photo-f54182087-500.webp" sizes="(max-width: 639px) 50vw, 282px" width="500" height="667" alt="Close view of glossy, smooth brown hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="treatment"></li>
+        <li><img src="assets/img/salon/strip-image0-300.webp" srcset="assets/img/salon/strip-image0-300.webp 300w, assets/img/salon/strip-image0-600.webp 600w" sizes="(max-width: 639px) 50vw, 282px" width="300" height="300" alt="Long silver-blonde waves melting from a darker root" loading="lazy" decoding="async" data-source="client" data-subject="blonding"></li>
+        <li><img src="assets/img/salon/strip-image19-300.webp" srcset="assets/img/salon/strip-image19-300.webp 300w, assets/img/salon/strip-image19-600.webp 600w" sizes="(max-width: 639px) 50vw, 282px" width="300" height="300" alt="Bright copper waves seen from behind in the chair" loading="lazy" decoding="async" data-source="client" data-subject="color"></li>
+        <li><img src="assets/img/salon/strip-image26-300.webp" srcset="assets/img/salon/strip-image26-300.webp 300w, assets/img/salon/strip-image26-600.webp 600w" sizes="(max-width: 639px) 50vw, 282px" width="300" height="300" alt="Long red waves with rose-pink ends" loading="lazy" decoding="async" data-source="client" data-subject="color"></li>
+        <li><img src="assets/img/salon/strip-image33-300.webp" srcset="assets/img/salon/strip-image33-300.webp 300w, assets/img/salon/strip-image33-600.webp 600w" sizes="(max-width: 639px) 50vw, 282px" width="300" height="300" alt="A glossy burgundy bob with soft curls" loading="lazy" decoding="async" data-source="client" data-subject="color"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="grid grid--top work-head">
+        <h2 id="work-h" class="span-6">Recent color work</h2>
+        <p class="span-6 start-7">Balayage, blonding, fashion colors and gloss, photographed in the salon. <a class="link" href="https://www.instagram.com/_thehairstudio_/" target="_blank" rel="noopener">See each stylist’s work on Instagram</a></p>
+      </div>
+      <ul class="wall">
+        <li><img src="assets/img/salon/work-img_7538-300.webp" srcset="assets/img/salon/work-img_7538-300.webp 300w, assets/img/salon/work-img_7538-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Long caramel-brown layers with a sweeping fringe" loading="lazy" decoding="async" data-source="client" data-subject="balayage and layers"></li>
+        <li><img src="assets/img/salon/work-img_7634-300.webp" srcset="assets/img/salon/work-img_7634-300.webp 300w, assets/img/salon/work-img_7634-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Ash-brown waves with soft lighter ribbons, seen from behind" loading="lazy" decoding="async" data-source="client" data-subject="balayage"></li>
+        <li><img src="assets/img/salon/work-img_3050-300.webp" srcset="assets/img/salon/work-img_3050-300.webp 300w, assets/img/salon/work-img_3050-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Dark hair with bold emerald-green panels, curled under" loading="lazy" decoding="async" data-source="client" data-subject="fashion color"></li>
+        <li><img src="assets/img/salon/work-image2-300.webp" srcset="assets/img/salon/work-image2-300.webp 300w, assets/img/salon/work-image2-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Icy platinum waves held up by a stylist’s hand" loading="lazy" decoding="async" data-source="client" data-subject="blonding"></li>
+        <li><img src="assets/img/salon/work-image13-300.webp" srcset="assets/img/salon/work-image13-300.webp 300w, assets/img/salon/work-image13-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Deep brunette waves lifting to lighter caramel ends" loading="lazy" decoding="async" data-source="client" data-subject="balayage"></li>
+        <li><img src="assets/img/salon/work-image21-300.webp" srcset="assets/img/salon/work-image21-300.webp 300w, assets/img/salon/work-image21-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Shoulder-length ash-blonde hair with fine bright highlights" loading="lazy" decoding="async" data-source="client" data-subject="highlights"></li>
+        <li><img src="assets/img/salon/work-image31-300.webp" srcset="assets/img/salon/work-image31-300.webp 300w, assets/img/salon/work-image31-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Copper-brown waves with warm golden lengths" loading="lazy" decoding="async" data-source="client" data-subject="color"></li>
+        <li><img src="assets/img/salon/work-image34-300.webp" srcset="assets/img/salon/work-image34-300.webp 300w, assets/img/salon/work-image34-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Long light-brown hair blending to honey-blonde ends" loading="lazy" decoding="async" data-source="client" data-subject="balayage"></li>
+        <li><img src="assets/img/salon/work-image11-300.webp" srcset="assets/img/salon/work-image11-300.webp 300w, assets/img/salon/work-image11-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Sleek, straight mahogany-brown hair to the waist" loading="lazy" decoding="async" data-source="client" data-subject="color and gloss"></li>
+        <li><img src="assets/img/salon/work-img_7655-300.webp" srcset="assets/img/salon/work-img_7655-300.webp 300w, assets/img/salon/work-img_7655-600.webp 600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" width="300" height="300" alt="Glossy dark-brown layers in loose curls" loading="lazy" decoding="async" data-source="client" data-subject="gloss and layers"></li>
       </ul>
     </div>
   </section>
 
   <section class="section" id="salon" aria-labelledby="salon-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <h2 id="salon-h" class="span-6">The salon and its stylists</h2>
-        <div class="span-6 start-7 stack-4">
+      <div class="grid grid--top story">
+        <div class="span-6 stack-4">
+          <h2 id="salon-h">The salon and its stylists</h2>
           <p>Angie owns the salon and runs it as a family business, with thirteen stylists on the floor. Her aim, after more than eleven years: to make everyone feel beautiful and happier than when they walked in the door.</p>
-          <p><a class="link" href="https://www.instagram.com/_thehairstudio_/" target="_blank" rel="noopener">See each stylist’s work on Instagram<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+          <p><a class="link" href="prices.html">See the full price list<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
         </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8" data-moment="picture-develops"><img src="assets/img/salon/salon-half-up-1176.webp" srcset="assets/img/salon/salon-half-up-500.webp 500w, assets/img/salon/salon-half-up-800.webp 800w, assets/img/salon/salon-half-up-1176.webp 1176w" sizes="(max-width: 1023px) 100vw, 588px" width="1176" height="1470" alt="A half-up style with a twisted crown and long brunette waves, inside the salon" loading="lazy" decoding="async" data-source="client" data-subject="styling in the salon"></figure>
       </div>
-      <figure class="develop" data-moment="picture-develops"><img src="assets/img/photo-f102145810.webp" srcset="assets/img/photo-f102145810-500.webp 500w, assets/img/photo-f102145810-960.webp 960w, assets/img/photo-f102145810.webp 1280w" sizes="(max-width: 1023px) 100vw, 1200px" width="1280" height="853" alt="A wooden paddle brush resting in a long blonde lock on a black counter" loading="lazy" decoding="async" data-source="stand-in" data-subject="the salon"></figure>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--visit g2m" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
@@ -234,7 +267,7 @@
           <address class="footer__address">Sierra Lakes Pkwy, Unit 107, Fontana</address>
           <p><a class="link" href="tel:+19093654443">Call the salon</a></p>
         </div>
-        <div class="span-6 start-7 stack-4">
+        <div class="span-6 start-7 stack-4 footer-hours">
           <h3>Opening hours</h3>
           <dl class="hours" data-tz="America/Los_Angeles">
             <dt data-days="mon">Monday</dt><dd>9 am to 4 pm</dd>
@@ -246,7 +279,6 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 The Hair Studio</span>
-        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
       </div>
     </div>
   </div>

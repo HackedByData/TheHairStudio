@@ -1,24 +1,12 @@
 {
- "start": "2026-11-29T21:51:21.881Z",
+ "start": "2026-11-29T23:11:08.343Z",
  "round": 1,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-29T22:36:18.873Z",
-   "mode": "hook",
-   "host": "claude",
-   "status": "fail",
-   "fails": 2,
-   "round": 0,
-   "reused": false,
-   "stopHookActive": false,
-   "decision": "block",
-   "reason": "2 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
-  },
-  {
-   "at": "2026-11-29T22:43:18.524Z",
+   "at": "2026-11-29T23:17:29.485Z",
    "mode": "manual",
    "status": "fail",
    "fails": 1,
@@ -27,16 +15,16 @@
    "stopHookActive": false
   },
   {
-   "at": "2026-11-29T22:46:01.713Z",
+   "at": "2026-11-29T23:19:32.808Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
    "round": 1,
-   "reused": true,
+   "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-11-29T22:53:08.713Z",
+   "at": "2026-11-29T23:20:36.593Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",
@@ -53,14 +41,15 @@
   "category": "hair salon: colour, cuts and treatments",
   "primary": "Book an appointment",
   "rounds": 3,
-  "start": "2026-11-29T21:51:21.881Z",
+  "start": "2026-11-29T23:11:08.343Z",
   "by": "gate.mjs --start"
  },
- "roundKey": "1b47dbb66a529b45:7704d16e",
+ "manual": true,
+ "roundKey": "dfb690acf92e86f4:e6f3eba0",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "1b47dbb66a529b45",
+ "fp": "0e30d983ed7ad42c",
  "page": "index.html",
  "found": {
   "fails": [
@@ -127,28 +116,12 @@
     "wheres": [
      "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > a.btn.btn--secondary:nth-of-type(2) \"Get directions\""
     ]
-   },
-   {
-    "check": "contrast",
-    "where": "div.grid.grid--top > div.span-6.start-7 > p:nth-of-type(2) > a.link \"See each stylist’s work on Instagram\"",
-    "msg": "body text over a effect reads at 2.2:1 at its worst tenth (needs 4.5:1)",
-    "fix": "put the text on a calm part of the picture, or on a solid panel",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "contrast"
-    ],
-    "wheres": [
-     "div.grid.grid--top > div.span-6.start-7 > p:nth-of-type(2) > a.link \"See each stylist’s work on Instagram\""
-    ]
    }
   ],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#salon > div.wrap > figure.develop.mo-pd",
+    "where": "section#salon > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end",
     "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -158,30 +131,20 @@
     "from": "consistency"
    },
    {
+    "check": "copy-headings",
+    "where": "h2#work-h \"Recent color work\"",
+    "msg": "\"Recent color work\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "section-gaps",
-    "where": "section#visit / section#prices",
-    "msg": "369px between these sections, +34% against the median 275px",
+    "where": "section#salon / footer#contact",
+    "msg": "190px between these sections, -36% against the median 297px",
     "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "photo-set",
-    "where": "div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img \"photo-f118141964-960.webp\"",
-    "msg": "6 photographs in more than one look: lightness from 0.29 to 0.64; warm and cool photographs mixed (b* -6 to +18); the odd one out is photo-f118141964-960.webp",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "photo-credit",
-    "where": "(the page text)",
-    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
-    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
     "widths": [
      1440
     ],
@@ -200,7 +163,7 @@
    {
     "check": "nav-current",
     "where": "header.nav.nav--split",
-    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
     "widths": [
      1440
@@ -240,7 +203,7 @@
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--place / section#visit",
-    "msg": "119px between these sections, -54% against the median 260px",
+    "msg": "119px between these sections, -58% against the median 286px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -249,8 +212,18 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#prices / section#salon",
-    "msg": "367px between these sections, +41% against the median 260px",
+    "where": "section#visit / section#prices",
+    "msg": "207px between these sections, -28% against the median 286px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#prices / section#work",
+    "msg": "367px between these sections, +28% against the median 286px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -259,19 +232,9 @@
    },
    {
     "check": "photo-set",
-    "where": "div.wrap > ul.strip > li:nth-of-type(1) > img \"photo-f102145795-500.webp\"",
-    "msg": "6 photographs in more than one look: lightness from 0.22 to 0.62; saturation from 0.07 to 0.41; the odd one out is photo-f102145795-500.webp",
+    "where": "div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img \"salon-half-up-500.webp\"",
+    "msg": "10 photographs in more than one look: lightness from 0.18 to 0.55; the odd one out is salon-half-up-500.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "empty-area",
-    "where": "footer#contact \"Book an appointment\"",
-    "msg": "40% of the section is empty: 608px of empty rows between its content, in its 1491px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
     ],
@@ -280,7 +243,7 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 85,
+   "consistency": 93,
    "layout": 5
   }
  },
@@ -353,27 +316,8 @@
     "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > a.btn.btn--secondary:nth-of-type(2) \"Get directions\""
    ],
    "reason": "false positive: the search holds the street Sierra Lakes Parkway; the checker's street list lacks Parkway/Pkwy"
-  },
-  {
-   "check": "contrast",
-   "where": "div.grid.grid--top > div.span-6.start-7 > p:nth-of-type(2) > a.link \"See each stylist’s work on Instagram\"",
-   "msg": "body text over a effect reads at 2.2:1 at its worst tenth (needs 4.5:1)",
-   "fix": "put the text on a calm part of the picture, or on a solid panel",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "contrast"
-   ],
-   "wheres": [
-    "div.grid.grid--top > div.span-6.start-7 > p:nth-of-type(2) > a.link \"See each stylist’s work on Instagram\""
-   ],
-   "reason": "sweep artifact at 390: on a mid-scroll stop between two sections the fixed phone booking bar's button passes over the Instagram link, as a fixed bar passes over any text; at every screen tile the link sits clear on the page ground (shots/tiles/mobile-sec-04-a.jpg)"
   }
  ],
- "warnCount": 13,
- "at": "2026-11-29T22:46:01.714Z",
- "session": "65996c28-d511-4727-bc2c-a7a0fcaac2e6",
- "manual": true
+ "warnCount": 12,
+ "at": "2026-11-29T23:19:32.809Z"
 }
