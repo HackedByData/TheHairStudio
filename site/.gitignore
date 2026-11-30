@@ -5,3 +5,4 @@
 .taste-skill/*.txt
 shots/
 .taste-skill/stops/
+.taste-skill/consistency-*/
