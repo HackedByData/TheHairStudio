@@ -51,7 +51,11 @@
   #prices .rows > li { padding-block: 10px; }
   #prices .rows > li:first-child { padding-top: 0; }
   #prices .t-label { margin: 0 0 var(--s-3); }
-  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  /* every price is a starting price: an asterisk after each (silent for screen readers) points to the note under the list */
+  .rows__value::after { content: "*"; content: "*" / ""; }
+  .price-footnote { margin: var(--s-4) 0 0; font-size: var(--t-small); color: var(--ink); }
+
   .strip img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--r-lg); }
   .close__word { font-size: clamp(40px, 10.4vw, 150px); line-height: 1; }
   /* the reveal hero: a black stage, the words left, the before/after frame right on the split line */
@@ -282,6 +286,7 @@
           </ul>
         </div>
       </div>
+      <p class="price-footnote">*Length and thickness may cause the price to vary.</p>
       <ul class="strip">
         <li><img src="assets/img/salon/strip-image0-300.webp" srcset="assets/img/salon/strip-image0-300.webp 300w, assets/img/salon/strip-image0-600.webp 600w" sizes="(max-width: 639px) 50vw, 282px" width="300" height="300" alt="Long silver-blonde waves melting from a darker root" loading="lazy" decoding="async" data-source="client" data-subject="blonding"></li>
         <li><img src="assets/img/salon/strip-image19-300.webp" srcset="assets/img/salon/strip-image19-300.webp 300w, assets/img/salon/strip-image19-600.webp 600w" sizes="(max-width: 639px) 50vw, 282px" width="300" height="300" alt="Bright copper waves seen from behind in the chair" loading="lazy" decoding="async" data-source="client" data-subject="color"></li>
@@ -353,6 +358,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 The Hair Studio</span>
+        <span><a href="privacy.html">Privacy policy</a> &nbsp; <a href="accessibility.html">Accessibility</a></span>
       </div>
     </div>
   </div>

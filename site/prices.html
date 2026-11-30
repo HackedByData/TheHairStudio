@@ -45,6 +45,12 @@
 .price-groups .rows > li { padding-block: 10px; }
 .price-groups .rows > li:first-child { padding-top: 0; }
 .price-foot { margin-top: var(--s-8); }
+/* every price is a starting price: an asterisk after each (silent for screen readers) points to the note under the list */
+.rows__value::after { content: "*"; content: "*" / ""; }
+.price-footnote { margin: var(--s-4) 0 0; font-size: var(--t-small); color: var(--ink); }
+
+/* the phone booking bar never covers the footer */
+body > .footer { padding-bottom: calc(var(--s-6) + var(--bar, 0px)); }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -71,7 +77,7 @@
 <main id="top" class="price-page">
   <div class="wrap">
     <h1>Price list</h1>
-    <p class="lede">Every price is a starting price, for hair to bra length or shorter. Length and density are taken into account, so longer or thicker hair costs more than the price shown.</p>
+    <p class="lede">Every price is a starting price, for hair to bra length or shorter.</p>
     <div class="grid grid--top price-groups">
       <div class="span-4">
         <p class="t-label" id="cuts">Haircuts</p>
@@ -132,6 +138,7 @@
         </ul>
       </div>
     </div>
+    <p class="price-footnote">*Length and thickness may cause the price to vary.</p>
     <div class="btn-row price-foot">
       <a class="btn btn--primary" href="https://go.booker.com/location/TheHairStudio1/" target="_blank" rel="noopener">Book an appointment<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       <a class="btn btn--secondary" href="tel:+19093654443">Call the salon</a>
@@ -143,9 +150,13 @@
   <div class="wrap">
     <div class="footer__legal">
       <span>&copy; 2026 The Hair Studio &nbsp; <a href="index.html#visit">16923 Sierra Lakes Pkwy, Unit 107, Fontana</a></span>
+      <span><a href="privacy.html">Privacy policy</a> &nbsp; <a href="accessibility.html">Accessibility</a></span>
     </div>
   </div>
 </footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://go.booker.com/location/TheHairStudio1/" target="_blank" rel="noopener">Book an appointment</a>
+</nav>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 </body>

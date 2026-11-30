@@ -1,33 +1,17 @@
 {
- "start": "2026-11-30T01:14:17.765Z",
+ "start": "2026-11-30T01:54:55.929Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-30T01:16:13.162Z",
+   "at": "2026-11-30T01:56:56.284Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
    "round": 0,
    "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-30T01:16:36.794Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-30T01:21:03.260Z",
-   "mode": "hook",
-   "host": "claude",
-   "decision": "allow",
-   "reason": "no build is active here",
    "stopHookActive": false
   }
  ],
@@ -40,11 +24,11 @@
   "category": "hair salon: colour, cuts and treatments",
   "primary": "Book an appointment",
   "rounds": 3,
-  "start": "2026-11-30T01:14:17.765Z",
+  "start": "2026-11-30T01:54:55.929Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "db3787a45f9d69b4",
+ "fp": "b442c84de413965e",
  "page": "index.html",
  "found": {
   "fails": [
@@ -188,7 +172,7 @@
    {
     "check": "no-visual",
     "where": "section#prices \"Services and prices\"",
-    "msg": "pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
@@ -208,7 +192,7 @@
    {
     "check": "section-gaps",
     "where": "section#prices / section#work",
-    "msg": "367px between these sections, +34% against the median 275px",
+    "msg": "345px between these sections, +26% against the median 275px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      390
@@ -218,8 +202,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 107,
-   "layout": 7
+   "consistency": 111,
+   "layout": 8
   }
  },
  "open": [],
@@ -294,5 +278,5 @@
   }
  ],
  "warnCount": 10,
- "at": "2026-11-30T01:16:13.168Z"
+ "at": "2026-11-30T01:56:56.289Z"
 }
