@@ -1,12 +1,12 @@
 {
- "start": "2026-11-29T23:11:08.343Z",
- "round": 1,
+ "start": "2026-11-30T00:35:43.773Z",
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "pass",
+ "status": "open",
  "history": [
   {
-   "at": "2026-11-29T23:17:29.485Z",
+   "at": "2026-11-30T00:37:27.917Z",
    "mode": "manual",
    "status": "fail",
    "fails": 1,
@@ -15,16 +15,25 @@
    "stopHookActive": false
   },
   {
-   "at": "2026-11-29T23:19:32.808Z",
+   "at": "2026-11-30T00:39:29.712Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
-   "round": 1,
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-11-29T23:20:36.593Z",
+   "at": "2026-11-30T00:42:50.511Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 2,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T00:44:55.615Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",
@@ -41,18 +50,34 @@
   "category": "hair salon: colour, cuts and treatments",
   "primary": "Book an appointment",
   "rounds": 3,
-  "start": "2026-11-29T23:11:08.343Z",
+  "start": "2026-11-30T00:35:43.773Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "dfb690acf92e86f4:e6f3eba0",
+ "roundKey": "1b6e12d8bb6be745:daf6e1fc",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "0e30d983ed7ad42c",
+ "fp": "1b6e12d8bb6be745",
  "page": "index.html",
  "found": {
   "fails": [
+   {
+    "check": "text-contrast",
+    "where": "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \"",
+    "msg": "body text in #949392 on #0b0b0b reads 6.42:1 (needs 7:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \""
+    ]
+   },
    {
     "check": "street-number",
     "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"16923 Sierra Lakes Pkwy\"",
@@ -116,6 +141,22 @@
     "wheres": [
      "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > a.btn.btn--secondary:nth-of-type(2) \"Get directions\""
     ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\""
+    ]
    }
   ],
   "warns": [
@@ -142,8 +183,30 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#salon / footer#contact",
-    "msg": "190px between these sections, -36% against the median 297px",
+    "where": "main#top > section.hero.hero--reveal / section#visit",
+    "msg": "118px between these sections, -49% against the median 231px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#visit / section#prices",
+    "msg": "369px between these sections, +60% against the median 231px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#work / section#salon",
+    "msg": "320px between these sections, +39% against the median 231px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -171,22 +234,22 @@
     "from": "consistency"
    },
    {
-    "check": "action-repeat",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"book an appointment\"",
-    "msg": "\"book an appointment\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "check": "split-align",
+    "where": "main#top > section.hero.hero--reveal > div.wrap > div.hero-text.grid \"Hair salon in Sierra Lakes, Fontana Thir\"",
+    "msg": "the splits sit two ways: 1 to the middle of the taller side (\"Hair salon in Sierra L\"); 1 to the top of the taller side (\"The salon and its styl\")",
+    "fix": "set every split one way: the text to the top of its visual, or every one centred on it",
     "widths": [
      1440
     ],
     "from": "consistency"
    },
    {
-    "check": "nav",
-    "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
-    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
-    "fix": "start the nav's first item and end its last on the content's two edges",
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"book an appointment\"",
+    "msg": "\"book an appointment\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
-     390
+     1440
     ],
     "from": "consistency"
    },
@@ -199,55 +262,48 @@
      390
     ],
     "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "main#top > section.hero.hero--place / section#visit",
-    "msg": "119px between these sections, -58% against the median 286px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#visit / section#prices",
-    "msg": "207px between these sections, -28% against the median 286px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#prices / section#work",
-    "msg": "367px between these sections, +28% against the median 286px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "photo-set",
-    "where": "div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end > img \"salon-half-up-500.webp\"",
-    "msg": "10 photographs in more than one look: lightness from 0.18 to 0.55; the odd one out is salon-half-up-500.webp",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 93,
+   "consistency": 95,
    "layout": 5
   }
  },
- "open": [],
+ "open": [
+  {
+   "check": "text-contrast",
+   "where": "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \"",
+   "msg": "body text in #949392 on #0b0b0b reads 6.42:1 (needs 7:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\""
+   ]
+  }
+ ],
  "waived": [
   {
    "check": "street-number",
@@ -318,6 +374,7 @@
    "reason": "false positive: the search holds the street Sierra Lakes Parkway; the checker's street list lacks Parkway/Pkwy"
   }
  ],
- "warnCount": 12,
- "at": "2026-11-29T23:19:32.809Z"
+ "warnCount": 10,
+ "at": "2026-11-30T00:42:50.513Z",
+ "openTold": true
 }

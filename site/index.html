@@ -53,6 +53,44 @@
   .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
   .strip img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--r-lg); }
   .close__word { font-size: clamp(40px, 10.4vw, 150px); line-height: 1; }
+  /* the reveal hero: a black stage, the words left, the before/after frame right on the split line */
+  .hero--reveal { --photo: 0px; overflow: clip; }
+  .hero--reveal .reveal-grid { height: 100%; align-items: stretch; }
+  .reveal-copy { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); min-height: 0; }
+  .reveal-copy__top { display: grid; gap: var(--s-5); justify-items: start; }
+  .reveal-copy__top > * { margin: 0; }
+  .hero--reveal h1 { font-size: clamp(40px, 5.1vw, 76px); line-height: 1.02; letter-spacing: -0.024em; }
+  .hero--reveal .hero__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 34ch; }
+  .reveal-copy__note { display: grid; justify-items: start; gap: var(--s-4); margin: 0; font-size: var(--t-small); color: #c4c1bc; }
+  .reveal-copy__rule { flex: none; width: 48px; height: 1px; background: var(--line-strong); }
+  .reveal { position: relative; margin: 0; height: 100%; min-height: 240px; overflow: hidden; isolation: isolate; background: var(--surface);
+            --x: 50%; --y: 42%; --r: 140px; --p: 0; --py: 0px; --ps: 1.03; --fy: 0px;
+            transform: translate3d(0, var(--fy), 0); }
+  .reveal__img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; max-width: none; object-fit: cover; object-position: 50% 30%;
+                 transform: translate3d(0, var(--py), 0) scale(var(--ps)); transform-origin: 50% 40%; }
+  /* the after fills the frame; the before shows through a round spotlight with a crisp, 2px-soft edge */
+  .reveal__before { -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 2px), transparent var(--r));
+                    mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 2px), transparent var(--r)); }
+  /* the spotlight's edge: a bone hairline with a soft shadow outside it, gone as the spotlight closes */
+  .reveal__ring { position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--p));
+                  background: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) - 1.5px), rgb(250 248 245 / .75) calc(var(--r) - .5px),
+                              rgb(11 11 11 / .22) calc(var(--r) + 1px), transparent calc(var(--r) + 28px)); }
+  .reveal__tag { position: absolute; bottom: var(--s-4); padding: 8px 12px; background: var(--p-inv-bg); color: var(--p-inv-ink); font: 500 13px/1 var(--font-text); letter-spacing: .02em; }
+  .reveal__tag--before { left: var(--s-4); opacity: clamp(0, 1 - 1.6 * var(--p), 1); }
+  .reveal__tag--after { right: var(--s-4); }
+  @media (prefers-reduced-motion: reduce) {
+    /* still: the frame split down the middle, before on the left, after on the right */
+    .reveal__before { -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 50%); mask-image: linear-gradient(90deg, #000 50%, transparent 50%); }
+    .reveal__img { transform: none; top: 0; height: 100%; }
+    .reveal__ring { display: none; }
+    .reveal__tag--before, .reveal__tag--after { opacity: 1; }
+  }
+  @media (max-width: 1023px) {
+    .hero--reveal .reveal-grid { display: flex; flex-direction: column; gap: var(--s-6); }
+    .reveal-copy { flex: none; }
+    .reveal-copy__note { display: none; }
+    .reveal { flex: 1 1 auto; height: auto; }
+  }
   .prices-head, .work-head { margin-bottom: var(--s-7); }
   .prices-head > p, .work-head > p { margin: 0; }
   .story p { font-size: var(--t-lead); line-height: 1.5; }
@@ -81,7 +119,8 @@
 </head>
 <body>
 <!-- type: place (a hair salon people come to: color, cuts and treatments by appointment)
-     deal: hero place (printed), nav nav-split, close close-word (the name moment), footer footer-visit, rhythm space,
+     deal: hero reveal (the client's own ask: before/after with a scroll spotlight and parallax, in place of the
+           printed place hero), nav nav-split on the inverse ground (the salon's white-on-black logo), close close-word (the name moment), footer footer-visit, rhythm space,
            buttons arrow, mark petal (not used: the salon's own logo), offer strip, place wall (the salon's own color work;
            the dealt bleed needs one wide photograph and the salon's are all portrait), story row for the salon,
            type moment name, rooms none (not used)
@@ -92,10 +131,10 @@
      moments: picture-develops on the salon photograph (#salon); photo-chapters would take three screens and run the
            page past seven
      full page: hero, visit, prices, work, salon, footer.closing; the full price list on prices.html -->
-<header class="nav nav--split">
+<header class="nav nav--split nav--tone">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="assets/brand/logo.png" alt="The Hair Studio" width="160" height="88" loading="lazy"></a>
+    <a class="nav__logo" href="#top"><img src="assets/brand/logo-white.png" alt="The Hair Studio" width="160" height="88" loading="lazy"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#prices">Prices <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -133,14 +172,27 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/salon/salon-room-phone-780.webp 780w" sizes="100vw"><img src="assets/img/salon/salon-room-1170.webp" srcset="assets/img/salon/salon-room-500.webp 500w, assets/img/salon/salon-room-960.webp 960w, assets/img/salon/salon-room-1170.webp 1170w" sizes="100vw" width="1170" height="585" alt="Inside The Hair Studio: black styling chairs on a polished concrete floor, the shampoo bowls along the back wall" fetchpriority="high" decoding="async" data-source="client" data-subject="the salon from the door"></picture>
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Hair salon in Sierra Lakes, Fontana</h1>
-        <p class="hero__lead">Thirteen stylists for color, balayage and cuts, open seven days a week.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="https://go.booker.com/location/TheHairStudio1/" target="_blank" rel="noopener">Book an appointment<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+  <!-- the reveal hero (asked for by the client: the after photograph as the standard, the before shown through a
+       spotlight that follows the pointer and closes as the page scrolls, the frame and photographs drifting slower
+       than the page). The pair is one
+       client's color, both shot from behind: before IMG_0011, after IMG_0012. Script: assets/hero-reveal.js -->
+  <section class="hero hero--reveal ground-inverse" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid reveal-grid">
+      <div class="reveal-copy span-6">
+        <div class="reveal-copy__top">
+          <h1 id="hero-h">Hair salon in<br> Sierra Lakes,<br> Fontana</h1>
+          <p class="hero__lead">Thirteen stylists for color, balayage and cuts, open seven days a week.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="https://go.booker.com/location/TheHairStudio1/" target="_blank" rel="noopener">Book an appointment<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+        <p class="reveal-copy__note"><span class="reveal-copy__rule" aria-hidden="true"></span><span data-reveal-note>Before and after, from our chairs.</span></p>
       </div>
+      <figure class="reveal span-6 start-7" data-reveal>
+        <img class="reveal__img reveal__after" src="assets/img/salon/hero-after-964.webp" srcset="assets/img/salon/hero-after-600.webp 600w, assets/img/salon/hero-after-964.webp 964w" sizes="(max-width: 1023px) 100vw, 588px" width="964" height="1204" alt="After: hair lifted to an even, bright blonde with a soft root, seen from behind" fetchpriority="high" decoding="async" data-source="client" data-subject="after">
+        <img class="reveal__img reveal__before" src="assets/img/salon/hero-before-964.webp" srcset="assets/img/salon/hero-before-600.webp 600w, assets/img/salon/hero-before-964.webp 964w" sizes="(max-width: 1023px) 100vw, 588px" width="964" height="1204" alt="Before: the same hair with dark regrowth over uneven, brassy orange-blonde ends" fetchpriority="high" decoding="async" data-source="client" data-subject="before">
+        <span class="reveal__ring" aria-hidden="true"></span>
+        <span class="reveal__tag reveal__tag--before" aria-hidden="true">Before</span>
+        <span class="reveal__tag reveal__tag--after" aria-hidden="true">After</span>
+      </figure>
     </div></div>
   </section>
 
@@ -243,10 +295,10 @@
       <div class="grid grid--top story">
         <div class="span-6 stack-4">
           <h2 id="salon-h">The salon and its stylists</h2>
-          <p>Angie owns the salon and runs it as a family business, with thirteen stylists on the floor. Her aim, after more than eleven years: to make everyone feel beautiful and happier than when they walked in the door.</p>
+          <p>Angela owns the salon and runs it as a family business, with thirteen stylists on the floor. Her aim, after more than eleven years: to make everyone feel beautiful and happier than when they walked in the door.</p>
           <p><a class="link" href="prices.html">See the full price list<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8" data-moment="picture-develops"><img src="assets/img/salon/salon-half-up-1176.webp" srcset="assets/img/salon/salon-half-up-500.webp 500w, assets/img/salon/salon-half-up-800.webp 800w, assets/img/salon/salon-half-up-1176.webp 1176w" sizes="(max-width: 1023px) 100vw, 588px" width="1176" height="1470" alt="A half-up style with a twisted crown and long brunette waves, inside the salon" loading="lazy" decoding="async" data-source="client" data-subject="styling in the salon"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8" data-moment="picture-develops"><img src="assets/img/salon/angela-1060.webp" srcset="assets/img/salon/angela-500.webp 500w, assets/img/salon/angela-800.webp 800w, assets/img/salon/angela-1060.webp 1060w" sizes="(max-width: 1023px) 100vw, 588px" width="1060" height="1325" alt="Angela, the owner, with long blonde waves, in the salon" style="object-position: 50% 30%" loading="lazy" decoding="async" data-source="client" data-subject="the owner"></figure>
       </div>
     </div>
   </section>
@@ -289,5 +341,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/hero-reveal.js"></script>
 </body>
 </html>
