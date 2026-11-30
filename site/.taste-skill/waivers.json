@@ -1,11 +1,6 @@
 [
   {
     "check": "street-number",
-    "target": "address.visit__address > a",
-    "reason": "a real salon: the owner's own published street address (16923 Sierra Lakes Pkwy, Unit 107) is in the brief, and the unit number is how customers find the door in a strip centre; house rule 9 exists for invented businesses"
-  },
-  {
-    "check": "street-number",
     "target": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address",
     "reason": "the same real, published street address, as printed text in the visit block"
   },

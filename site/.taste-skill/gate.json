@@ -1,12 +1,12 @@
 {
- "start": "2026-11-30T01:06:19.667Z",
+ "start": "2026-11-30T01:14:17.765Z",
  "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-30T01:08:05.746Z",
+   "at": "2026-11-30T01:16:13.162Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
@@ -15,7 +15,7 @@
    "stopHookActive": false
   },
   {
-   "at": "2026-11-30T01:08:28.950Z",
+   "at": "2026-11-30T01:16:36.794Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",
@@ -32,11 +32,11 @@
   "category": "hair salon: colour, cuts and treatments",
   "primary": "Book an appointment",
   "rounds": 3,
-  "start": "2026-11-30T01:06:19.667Z",
+  "start": "2026-11-30T01:14:17.765Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "94b23fc6e40436ee",
+ "fp": "db3787a45f9d69b4",
  "page": "index.html",
  "found": {
   "fails": [
@@ -59,7 +59,7 @@
    {
     "check": "street-number",
     "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"16923 Sierra Lakes Pkwy\"",
-    "msg": "a street with its house number: \"16923 Sierra Lakes Pkwy\"; a real door, which the brief does not give",
+    "msg": "a street with its house number: \"16923 Sierra Lakes Pkwy\"; a real door, which the brief does not give (and 2 more like it: div.visit__cols > div.visit__col.stack-4 > address.visit__address > a, div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > a.btn.btn--secondary)",
     "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
     "widths": [
      1440
@@ -70,22 +70,6 @@
     ],
     "wheres": [
      "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"16923 Sierra Lakes Pkwy\""
-    ]
-   },
-   {
-    "check": "street-number",
-    "where": "div.visit__cols > div.visit__col.stack-4 > address.visit__address > a \"16923 Sierra Lakes Parkway\"",
-    "msg": "a street with its house number, in a link (www.openstreetmap.org): \"16923 Sierra Lakes Parkway\"; a real door, which the brief does not give (and 1 more like it: div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > a.btn.btn--secondary)",
-    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
-    "widths": [
-     1440
-    ],
-    "from": "consistency",
-    "ids": [
-     "street-number"
-    ],
-    "wheres": [
-     "div.visit__cols > div.visit__col.stack-4 > address.visit__address > a \"16923 Sierra Lakes Parkway\""
     ]
    },
    {
@@ -107,7 +91,7 @@
    {
     "check": "map-link",
     "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > a.btn.btn--secondary:nth-of-type(2) \"Get directions\"",
-    "msg": "\"Get directions\" promises directions but its search (\"16923 Sierra Lakes Parkway Fontana CA\") holds no street: a map of a district or a town shows nobody the door (and 1 more link with the same search)",
+    "msg": "\"Get directions\" promises directions but its search (\"The Hair Studio, 16923 Sierra Lakes Pkwy #107, Fontana, CA 92336\") holds no street: a map of a district or a town shows nobody the door (and 1 more link with the same search)",
     "fix": "with a street from the brief, \"Get directions\" to its search; a district only: \"See the area\"; a town only: no map link",
     "widths": [
      1440
@@ -226,8 +210,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 100,
-   "layout": 5
+   "consistency": 107,
+   "layout": 7
   }
  },
  "open": [],
@@ -252,7 +236,7 @@
   {
    "check": "street-number",
    "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"16923 Sierra Lakes Pkwy\"",
-   "msg": "a street with its house number: \"16923 Sierra Lakes Pkwy\"; a real door, which the brief does not give",
+   "msg": "a street with its house number: \"16923 Sierra Lakes Pkwy\"; a real door, which the brief does not give (and 2 more like it: div.visit__cols > div.visit__col.stack-4 > address.visit__address > a, div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > a.btn.btn--secondary)",
    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
    "widths": [
     1440
@@ -265,23 +249,6 @@
     "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"16923 Sierra Lakes Pkwy\""
    ],
    "reason": "the same real, published street address, as printed text in the visit block"
-  },
-  {
-   "check": "street-number",
-   "where": "div.visit__cols > div.visit__col.stack-4 > address.visit__address > a \"16923 Sierra Lakes Parkway\"",
-   "msg": "a street with its house number, in a link (www.openstreetmap.org): \"16923 Sierra Lakes Parkway\"; a real door, which the brief does not give (and 1 more like it: div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > a.btn.btn--secondary)",
-   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
-   "widths": [
-    1440
-   ],
-   "from": "consistency",
-   "ids": [
-    "street-number"
-   ],
-   "wheres": [
-    "div.visit__cols > div.visit__col.stack-4 > address.visit__address > a \"16923 Sierra Lakes Parkway\""
-   ],
-   "reason": "a real salon: the owner's own published street address (16923 Sierra Lakes Pkwy, Unit 107) is in the brief, and the unit number is how customers find the door in a strip centre; house rule 9 exists for invented businesses"
   },
   {
    "check": "phone-number",
@@ -303,7 +270,7 @@
   {
    "check": "map-link",
    "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > a.btn.btn--secondary:nth-of-type(2) \"Get directions\"",
-   "msg": "\"Get directions\" promises directions but its search (\"16923 Sierra Lakes Parkway Fontana CA\") holds no street: a map of a district or a town shows nobody the door (and 1 more link with the same search)",
+   "msg": "\"Get directions\" promises directions but its search (\"The Hair Studio, 16923 Sierra Lakes Pkwy #107, Fontana, CA 92336\") holds no street: a map of a district or a town shows nobody the door (and 1 more link with the same search)",
    "fix": "with a street from the brief, \"Get directions\" to its search; a district only: \"See the area\"; a town only: no map link",
    "widths": [
     1440
@@ -319,5 +286,5 @@
   }
  ],
  "warnCount": 10,
- "at": "2026-11-30T01:08:05.748Z"
+ "at": "2026-11-30T01:16:13.168Z"
 }

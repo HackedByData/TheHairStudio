@@ -19,10 +19,10 @@ window.THS = {
     mission: 'To make everyone feel beautiful and happier than when they walked in the door.',
   },
   hours: [
-    { day: 'Monday', time: '9:00 – 4:00' },
-    { day: 'Tue – Fri', time: '9:00 – 5:30' },
+    { day: 'Monday', time: '10:00 – 4:00' },
+    { day: 'Tue – Fri', time: '9:00 – 6:00' },
     { day: 'Saturday', time: '8:00 – 4:00' },
-    { day: 'Sunday', time: '9:00 – 4:00' },
+    { day: 'Sunday', time: '10:00 – 4:00' },
   ],
   menu: [
     { group: 'Haircuts', items: [
