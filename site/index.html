@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Hair Studio: hair salon in Sierra Lakes, Fontana</title>
-<meta name="description" content="Balayage, color, cuts, extensions and smoothing treatments on Sierra Lakes Parkway in Fontana, CA, with thirteen stylists and online booking.">
+<meta name="description" content="Balayage, color, cuts, extensions and smoothing treatments by master stylists on Sierra Lakes Parkway in Fontana, CA. Rated 4.3 on Yelp and 4.6 on Facebook.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Hair Studio: hair salon in Sierra Lakes, Fontana">
 <meta property="og:description" content="Balayage, color, cuts and treatments on Sierra Lakes Parkway, open seven days a week.">
@@ -19,7 +19,7 @@
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..600&family=Jost:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&family=Jost:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -54,41 +54,56 @@
   .strip img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: var(--r-lg); }
   .close__word { font-size: clamp(40px, 10.4vw, 150px); line-height: 1; }
   /* the reveal hero: a black stage, the words left, the before/after frame right on the split line */
-  .hero--reveal { --photo: 0px; overflow: clip; }
+  .hero--reveal { --photo: 0px; position: relative; overflow: clip; isolation: isolate; }
+  /* the hero's ground: a warm oxblood glow behind the frame, and the chevrons of the salon's feature wall drawn in
+     fine bone lines, fading out before they reach the words */
+  .hero--reveal::before, .hero--reveal::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .hero--reveal::before { background: radial-gradient(ellipse 52% 50% at 62% 92%, rgb(140 28 43 / .42), rgb(140 28 43 / .1) 55%, transparent 78%); }
+  .hero--reveal::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='64'%3E%3Cpath d='M0 48 64 16 128 48' fill='none' stroke='%23faf8f5' stroke-opacity='.15' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 128px 64px; background-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to top, #000, rgb(0 0 0 / .5) 38%, transparent 72%);
+            mask-image: linear-gradient(to top, #000, rgb(0 0 0 / .5) 38%, transparent 72%); }
+  .hero--reveal > .wrap { position: relative; z-index: 1; }
   .hero--reveal .reveal-grid { height: 100%; align-items: stretch; }
   .reveal-copy { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); min-height: 0; }
   .reveal-copy__top { display: grid; gap: var(--s-5); justify-items: start; }
   .reveal-copy__top > * { margin: 0; }
+  .reveal-copy__kicker { font-size: var(--t-label); font-weight: 500; letter-spacing: .02em; color: #c4c1bc; }
   .hero--reveal h1 { font-size: clamp(40px, 5.1vw, 76px); line-height: 1.02; letter-spacing: -0.024em; }
+  .hero--reveal h1 em { font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  /* desktop: each section's content sits in the middle of its screen, since a snapped section fills the window */
+  @media (min-width: 1024px) { main > section:not(.hero) > .wrap { justify-content: center; } }
+  /* desktop: every screen-tall section snaps into place as you scroll (native snapping, no script, as retrier.ai) */
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type: y mandatory; }
+    main > section, footer.closing { scroll-snap-align: start; }
+  }
   .hero--reveal .hero__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 34ch; }
-  .reveal-copy__note { display: grid; justify-items: start; gap: var(--s-4); margin: 0; font-size: var(--t-small); color: #c4c1bc; }
+  .reveal-copy__foot { display: grid; justify-items: start; gap: var(--s-4); }
+  .ratings { display: flex; gap: var(--s-7); margin: 0; }
+  .ratings > div { display: grid; gap: var(--s-1); }
+  .ratings dt { font: var(--display-weight) var(--t-h2)/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+  .ratings dd { margin: 0; font-size: var(--t-label); font-weight: 500; color: #c4c1bc; }
+  .reveal-copy__note { margin: 0; font-size: var(--t-small); color: #c4c1bc; }
   .reveal-copy__rule { flex: none; width: 48px; height: 1px; background: var(--line-strong); }
   .reveal { position: relative; margin: 0; height: 100%; min-height: 240px; overflow: hidden; isolation: isolate; background: var(--surface);
-            --x: 50%; --y: 42%; --r: 140px; --p: 0; --py: 0px; --ps: 1.03; --fy: 0px;
-            transform: translate3d(0, var(--fy), 0); }
+            --py: 0px; --ps: 1.03; --fy: 0px; transform: translate3d(0, var(--fy), 0); }
   .reveal__img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; max-width: none; object-fit: cover; object-position: 50% 30%;
                  transform: translate3d(0, var(--py), 0) scale(var(--ps)); transform-origin: 50% 40%; }
-  /* the after fills the frame; the before shows through a round spotlight with a crisp, 2px-soft edge */
-  .reveal__before { -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 2px), transparent var(--r));
-                    mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) - 2px), transparent var(--r)); }
-  /* the spotlight's edge: a bone hairline with a soft shadow outside it, gone as the spotlight closes */
-  .reveal__ring { position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--p));
-                  background: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) - 1.5px), rgb(250 248 245 / .75) calc(var(--r) - .5px),
-                              rgb(11 11 11 / .22) calc(var(--r) + 1px), transparent calc(var(--r) + 28px)); }
+  /* one head split down the middle: the before on the left half, the after on the right */
+  .reveal__before { -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 50%); mask-image: linear-gradient(90deg, #000 50%, transparent 50%); }
+  .reveal__divider { position: absolute; top: 0; bottom: 0; left: calc(50% - .5px); width: 1px; background: rgb(250 248 245 / .85); box-shadow: 0 0 12px rgb(11 11 11 / .35); pointer-events: none; }
   .reveal__tag { position: absolute; bottom: var(--s-4); padding: 8px 12px; background: var(--p-inv-bg); color: var(--p-inv-ink); font: 500 13px/1 var(--font-text); letter-spacing: .02em; }
-  .reveal__tag--before { left: var(--s-4); opacity: clamp(0, 1 - 1.6 * var(--p), 1); }
+  .reveal__tag--before { left: var(--s-4); }
   .reveal__tag--after { right: var(--s-4); }
-  @media (prefers-reduced-motion: reduce) {
-    /* still: the frame split down the middle, before on the left, after on the right */
-    .reveal__before { -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 50%); mask-image: linear-gradient(90deg, #000 50%, transparent 50%); }
-    .reveal__img { transform: none; top: 0; height: 100%; }
-    .reveal__ring { display: none; }
-    .reveal__tag--before, .reveal__tag--after { opacity: 1; }
-  }
+  @media (prefers-reduced-motion: reduce) { .reveal__img { transform: none; top: 0; height: 100%; } .reveal { transform: none; } }
   @media (max-width: 1023px) {
-    .hero--reveal .reveal-grid { display: flex; flex-direction: column; gap: var(--s-6); }
+    .hero--reveal::before { background: radial-gradient(ellipse 90% 40% at 50% 96%, rgb(140 28 43 / .42), transparent 78%); }
+        .hero--reveal .reveal-grid { display: flex; flex-direction: column; gap: var(--s-6); }
     .reveal-copy { flex: none; }
-    .reveal-copy__note { display: none; }
+    .reveal-copy__foot > .reveal-copy__rule, .reveal-copy__note { display: none; }
+    .ratings { gap: var(--s-6); }
     .reveal { flex: 1 1 auto; height: auto; }
   }
   .prices-head, .work-head { margin-bottom: var(--s-7); }
@@ -119,7 +134,7 @@
 </head>
 <body>
 <!-- type: place (a hair salon people come to: color, cuts and treatments by appointment)
-     deal: hero reveal (the client's own ask: before/after with a scroll spotlight and parallax, in place of the
+     deal: hero before/after (the client's own ask: one head split in half, with parallax, in place of the
            printed place hero), nav nav-split on the inverse ground (the salon's white-on-black logo), close close-word (the name moment), footer footer-visit, rhythm space,
            buttons arrow, mark petal (not used: the salon's own logo), offer strip, place wall (the salon's own color work;
            the dealt bleed needs one wide photograph and the salon's are all portrait), story row for the salon,
@@ -128,7 +143,7 @@
      palette: the salon's own colours through start.mjs brand: the bone of its printed price card, the black of its logo
            and room, the oxblood the owner chose; type garamond (EB Garamond / Jost; the first dealt, gabarito, is a round
            friendly sans that clashes with the condensed logotype and the printed menu's spaced serif)
-     moments: picture-develops on the salon photograph (#salon); photo-chapters would take three screens and run the
+     moments: picture-develops on the owner's portrait (#owner); photo-chapters would take three screens and run the
            page past seven
      full page: hero, visit, prices, work, salon, footer.closing; the full price list on prices.html -->
 <header class="nav nav--split nav--tone">
@@ -159,7 +174,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
-      <div class="nav__item"><a class="nav__link" href="#salon">Salon</a></div>
+      <div class="nav__item"><a class="nav__link" href="#owner">Owner</a></div>
       <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
     </nav>
     <div class="nav__actions">
@@ -172,24 +187,30 @@
 </header>
 
 <main id="top">
-  <!-- the reveal hero (asked for by the client: the after photograph as the standard, the before shown through a
-       spotlight that follows the pointer and closes as the page scrolls, the frame and photographs drifting slower
-       than the page). The pair is one
-       client's color, both shot from behind: before IMG_0011, after IMG_0012. Script: assets/hero-reveal.js -->
+  <!-- the before/after hero (the client's ask): one client's hair split down the middle, before IMG_0011 on the left, after
+       IMG_0012 on the right; the frame trails the page and the photographs drift inside it (assets/hero-reveal.js) -->
   <section class="hero hero--reveal ground-inverse" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid reveal-grid">
       <div class="reveal-copy span-6">
         <div class="reveal-copy__top">
-          <h1 id="hero-h">Hair salon in<br> Sierra Lakes,<br> Fontana</h1>
-          <p class="hero__lead">Thirteen stylists for color, balayage and cuts, open seven days a week.</p>
+          <p class="reveal-copy__kicker">Hair salon &middot; Sierra Lakes, Fontana</p>
+          <h1 id="hero-h">Everyone deserves to feel <em>beautiful</em></h1>
+          <p class="hero__lead">Color, balayage and cuts by master stylists on Sierra Lakes Parkway, open seven days a week.</p>
           <div class="btn-row"><a class="btn btn--primary" href="https://go.booker.com/location/TheHairStudio1/" target="_blank" rel="noopener">Book an appointment<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
-        <p class="reveal-copy__note"><span class="reveal-copy__rule" aria-hidden="true"></span><span data-reveal-note>Before and after, from our chairs.</span></p>
+        <div class="reveal-copy__foot">
+          <span class="reveal-copy__rule" aria-hidden="true"></span>
+          <dl class="ratings">
+            <div><dt class="ratings__score">4.3</dt><dd>on Yelp, from 492 reviews</dd></div>
+            <div><dt class="ratings__score">4.6</dt><dd>on Facebook, from 123 reviews</dd></div>
+          </dl>
+          <p class="reveal-copy__note">Before and after, from our chairs.</p>
+        </div>
       </div>
       <figure class="reveal span-6 start-7" data-reveal>
         <img class="reveal__img reveal__after" src="assets/img/salon/hero-after-964.webp" srcset="assets/img/salon/hero-after-600.webp 600w, assets/img/salon/hero-after-964.webp 964w" sizes="(max-width: 1023px) 100vw, 588px" width="964" height="1204" alt="After: hair lifted to an even, bright blonde with a soft root, seen from behind" fetchpriority="high" decoding="async" data-source="client" data-subject="after">
         <img class="reveal__img reveal__before" src="assets/img/salon/hero-before-964.webp" srcset="assets/img/salon/hero-before-600.webp 600w, assets/img/salon/hero-before-964.webp 964w" sizes="(max-width: 1023px) 100vw, 588px" width="964" height="1204" alt="Before: the same hair with dark regrowth over uneven, brassy orange-blonde ends" fetchpriority="high" decoding="async" data-source="client" data-subject="before">
-        <span class="reveal__ring" aria-hidden="true"></span>
+        <span class="reveal__divider" aria-hidden="true"></span>
         <span class="reveal__tag reveal__tag--before" aria-hidden="true">Before</span>
         <span class="reveal__tag reveal__tag--after" aria-hidden="true">After</span>
       </figure>
@@ -217,7 +238,7 @@
             </div>
           </div>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/salon/visit-neon-wall-1176.webp" srcset="assets/img/salon/visit-neon-wall-500.webp 500w, assets/img/salon/visit-neon-wall-800.webp 800w, assets/img/salon/visit-neon-wall-1176.webp 1176w" sizes="(max-width: 1023px) 100vw, 588px" width="1176" height="882" alt="Copper hair in front of the salon’s green wall and pink neon sign" loading="lazy" decoding="async" data-source="client" data-subject="the salon"></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/salon/visit-room-1170.webp" srcset="assets/img/salon/visit-room-500.webp 500w, assets/img/salon/visit-room-800.webp 800w, assets/img/salon/visit-room-1170.webp 1170w" sizes="(max-width: 1023px) 100vw, 588px" width="1170" height="878" alt="Inside The Hair Studio: rows of black styling chairs on a polished floor under track lights, the shampoo bowls along the back wall" loading="lazy" decoding="async" data-source="client" data-subject="the salon"></figure>
       </div>
     </div>
   </section>
@@ -290,12 +311,12 @@
     </div>
   </section>
 
-  <section class="section" id="salon" aria-labelledby="salon-h">
+  <section class="section" id="owner" aria-labelledby="owner-h">
     <div class="wrap">
       <div class="grid grid--top story">
         <div class="span-6 stack-4">
-          <h2 id="salon-h">The salon and its stylists</h2>
-          <p>Angela owns the salon and runs it as a family business, with thirteen stylists on the floor. Her aim, after more than eleven years: to make everyone feel beautiful and happier than when they walked in the door.</p>
+          <h2 id="owner-h">The owner</h2>
+          <p>Angela has spent more than eleven years building The Hair Studio, and that experience runs through her whole team. Every stylist here is a master at what they do, and every appointment is held to her standard: you leave feeling beautiful, and happier than when you walked in the door.</p>
           <p><a class="link" href="prices.html">See the full price list<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
         </div>
         <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8" data-moment="picture-develops"><img src="assets/img/salon/angela-1060.webp" srcset="assets/img/salon/angela-500.webp 500w, assets/img/salon/angela-800.webp 800w, assets/img/salon/angela-1060.webp 1060w" sizes="(max-width: 1023px) 100vw, 588px" width="1060" height="1325" alt="Angela, the owner, with long blonde waves, in the salon" style="object-position: 50% 30%" loading="lazy" decoding="async" data-source="client" data-subject="the owner"></figure>

@@ -1,39 +1,21 @@
 {
- "start": "2026-11-30T00:35:43.773Z",
- "round": 3,
+ "start": "2026-11-30T01:06:19.667Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "pass",
  "history": [
   {
-   "at": "2026-11-30T00:37:27.917Z",
+   "at": "2026-11-30T01:08:05.746Z",
    "mode": "manual",
-   "status": "fail",
-   "fails": 1,
-   "round": 1,
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-11-30T00:39:29.712Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 1,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-30T00:42:50.511Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 2,
-   "round": 3,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-11-30T00:44:55.615Z",
+   "at": "2026-11-30T01:08:28.950Z",
    "mode": "hook",
    "host": "claude",
    "decision": "allow",
@@ -50,32 +32,28 @@
   "category": "hair salon: colour, cuts and treatments",
   "primary": "Book an appointment",
   "rounds": 3,
-  "start": "2026-11-30T00:35:43.773Z",
+  "start": "2026-11-30T01:06:19.667Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "1b6e12d8bb6be745:daf6e1fc",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "1b6e12d8bb6be745",
+ "fp": "94b23fc6e40436ee",
  "page": "index.html",
  "found": {
   "fails": [
    {
-    "check": "text-contrast",
-    "where": "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \"",
-    "msg": "body text in #949392 on #0b0b0b reads 6.42:1 (needs 7:1)",
-    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "check": "copy-headline",
+    "where": "h1#hero-h \"Everyone deserves to feel beautiful\"",
+    "msg": "\"Everyone deserves to feel beautiful\" does not name what is sold (hair salon colour, cuts and treatments, hair, salon, from flags); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "text-contrast"
+     "copy-headline"
     ],
     "wheres": [
-     "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \""
+     "h1#hero-h \"Everyone deserves to feel beautiful\""
     ]
    },
    {
@@ -141,28 +119,12 @@
     "wheres": [
      "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > a.btn.btn--secondary:nth-of-type(2) \"Get directions\""
     ]
-   },
-   {
-    "check": "scroll-reveal",
-    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\"",
-    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "scroll-reveal"
-    ],
-    "wheres": [
-     "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\""
-    ]
    }
   ],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#salon > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end",
+    "where": "section#owner > div.wrap > div.grid.grid--top > figure.pl-photo.pl-photo--end",
     "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
@@ -173,8 +135,8 @@
    },
    {
     "check": "copy-headings",
-    "where": "h2#work-h \"Recent color work\"",
-    "msg": "\"Recent color work\" names no product, part, place or section (the one brand line a page may have)",
+    "where": "h2#owner-h \"The owner\"",
+    "msg": "\"The owner\" names no product, part, place or section (the one brand line a page may have)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -183,30 +145,8 @@
    },
    {
     "check": "section-gaps",
-    "where": "main#top > section.hero.hero--reveal / section#visit",
-    "msg": "118px between these sections, -49% against the median 231px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#visit / section#prices",
-    "msg": "369px between these sections, +60% against the median 231px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#work / section#salon",
-    "msg": "320px between these sections, +39% against the median 231px",
+    "where": "section#owner / footer#contact",
+    "msg": "190px between these sections (never on one screen), -25% against the median 255px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -235,8 +175,8 @@
    },
    {
     "check": "split-align",
-    "where": "main#top > section.hero.hero--reveal > div.wrap > div.hero-text.grid \"Hair salon in Sierra Lakes, Fontana Thir\"",
-    "msg": "the splits sit two ways: 1 to the middle of the taller side (\"Hair salon in Sierra L\"); 1 to the top of the taller side (\"The salon and its styl\")",
+    "where": "main#top > section.hero.hero--reveal > div.wrap > div.hero-text.grid \"Hair salon · Sierra Lakes, Fontana Every\"",
+    "msg": "the splits sit two ways: 1 to the middle of the taller side (\"Hair salon · Sierra La\"); 1 to the top of the taller side (\"The owner\")",
     "fix": "set every split one way: the text to the top of its visual, or every one centred on it",
     "widths": [
      1440
@@ -262,49 +202,53 @@
      390
     ],
     "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--reveal / section#visit",
+    "msg": "119px between these sections, -49% against the median 232px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#prices / section#work",
+    "msg": "367px between these sections, +34% against the median 275px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 95,
+   "consistency": 100,
    "layout": 5
   }
  },
- "open": [
+ "open": [],
+ "waived": [
   {
-   "check": "text-contrast",
-   "where": "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \"",
-   "msg": "body text in #949392 on #0b0b0b reads 6.42:1 (needs 7:1)",
-   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "check": "copy-headline",
+   "where": "h1#hero-h \"Everyone deserves to feel beautiful\"",
+   "msg": "\"Everyone deserves to feel beautiful\" does not name what is sold (hair salon colour, cuts and treatments, hair, salon, from flags); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "text-contrast"
+    "copy-headline"
    ],
    "wheres": [
-    "div.hero-text.grid > div.reveal-copy.span-6 > p.reveal-copy__note > span:nth-of-type(2) \"Before and after, from our chairs. Move \""
-   ]
+    "h1#hero-h \"Everyone deserves to feel beautiful\""
+   ],
+   "reason": "the client asked for this exact hero line (\"Everyone deserves to feel beautiful\", the owner's mission); the category and place stand in the line right above it, \"Hair salon · Sierra Lakes, Fontana\", and in the lead under it"
   },
-  {
-   "check": "scroll-reveal",
-   "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\"",
-   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "scroll-reveal"
-   ],
-   "wheres": [
-    "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Book an appointment\""
-   ]
-  }
- ],
- "waived": [
   {
    "check": "street-number",
    "where": "div.visit.visit--card > div.visit__cols > div.visit__col.stack-4 > address.visit__address \"16923 Sierra Lakes Pkwy\"",
@@ -375,6 +319,5 @@
   }
  ],
  "warnCount": 10,
- "at": "2026-11-30T00:42:50.513Z",
- "openTold": true
+ "at": "2026-11-30T01:08:05.748Z"
 }

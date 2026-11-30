@@ -18,5 +18,10 @@
     "check": "map-link",
     "target": "Get directions",
     "reason": "false positive: the search holds the street Sierra Lakes Parkway; the checker's street list lacks Parkway/Pkwy"
+  },
+  {
+    "check": "copy-headline",
+    "target": "h1#hero-h",
+    "reason": "the client asked for this exact hero line (\"Everyone deserves to feel beautiful\", the owner's mission); the category and place stand in the line right above it, \"Hair salon · Sierra Lakes, Fontana\", and in the lead under it"
   }
 ]
